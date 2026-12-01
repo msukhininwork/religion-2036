@@ -37,6 +37,18 @@ practice 11.9–13.2% vs 11.7%. Tables in `results/`, charts in `results/figures
 ![Cohorts](results/figures/fig2_cohorts.png)
 ![Back-cast](results/figures/fig3_backcast.png)
 
+## My forecast vs the results
+
+`MY_FORECAST.md` was written before the data and is left unedited. Here it is next to what the data and the model show.
+
+| | My forecast (verbatim) | Data, 2018 | Model, 2036 (5–95%) | Match? |
+|---|---|---|---|---|
+| Believing | «меншою на 25%» (because democratic institutions develop and conservative views fade) | 47.3% believe in God (75.5% in 1982) | 37–44%, a fall of 3–10 pp, i.e. 7–22% relative | **Direction right.** Size: 25% relative (to ~35%) is a bit below the range; 25 pp (to ~22%) is far below it. The argument referred to Denmark, not Norway |
+| Belonging | «10 %» (young people will look for identity) | 64.0% have a denomination (95.9% in 1982); 51% among those born in the 1990s | 37–63% | **Unclear** what 10% means (level or change). The reasoning is not supported: the youngest cohorts belong *least*, not most |
+| Practice | «70%» (no reason given) | 11.7% attend at least monthly (15.4% in 1982) | 10–16% | **Does not match**: as a level 70% is about six times the real share; as a change, the model expects almost no change |
+
+**What I take from this:** _TODO (Mykola, 3–4 sentences in your own words: where your intuition was right, where it was wrong, and why)._
+
 ## Measures (IVS variable names; recodes can be changed with flags)
 - **Believing**: `F050` "Believe in God", yes = 1.
 - **Belonging**: `F025` religious denomination, 0 "no denomination" = 0, any denomination = 1.
