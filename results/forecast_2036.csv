@@ -1,0 +1,4 @@
+dimension,observed_2018,frozen_2036,frozen_p05,frozen_p95,trend_2036,trend_p05,trend_p95,range_low_p05,range_high_p95,period_logit_per_decade
+believing,0.4726,0.4217,0.3995,0.4503,0.3959,0.3640,0.4340,0.3714,0.4450,-0.0613
+belonging,0.6400,0.6050,0.5791,0.6340,0.4077,0.3641,0.4537,0.3729,0.6262,-0.4576
+practice,0.1172,0.1147,0.0968,0.1299,0.1330,0.1062,0.1615,0.0998,0.1552,0.0940

@@ -1,0 +1,32 @@
+{
+  "country": "Norway",
+  "country_code": "578",
+  "file": "ZA7503_v3-0-0.dta",
+  "variables": {
+    "country": "S003",
+    "study": "S001",
+    "year": "S020",
+    "birth": "X002",
+    "age": "X003",
+    "weight": "S017",
+    "believe": "F050",
+    "denom": "F025",
+    "attend": "F028"
+  },
+  "surveys": {
+    "1-1982": 1982,
+    "1-1990": 1990,
+    "1-2008": 2008,
+    "1-2018": 2018
+  },
+  "n_respondents": 4500,
+  "cohort_bins": [
+    1900,
+    1990
+  ],
+  "bootstrap": 300,
+  "gompertz": [
+    1.5e-05,
+    0.1
+  ]
+}

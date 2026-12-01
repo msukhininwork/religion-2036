@@ -1,0 +1,4 @@
+dimension,heldout_survey,observed,pred_frozen,pred_trend,range_low_p05,range_high_p95,error_frozen_pp,error_trend_pp,observed_inside_range
+believing,1-2018,0.4726,0.4858,0.4764,0.4398,0.5238,1.3209,0.3839,True
+belonging,1-2018,0.6400,0.7478,0.6693,0.6303,0.7749,10.7816,2.9343,True
+practice,1-2018,0.1172,0.1189,0.1321,0.0969,0.1610,0.1672,1.4900,True

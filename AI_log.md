@@ -27,11 +27,14 @@ _TODO: add every further prompt verbatim._
 
 ## 4. What I did with the output, and why
 - **Code (`analysis.py`)**: written by Claude, tested on synthetic data first, then run on the real IVS file.
-  _TODO: what you checked yourself (variable names vs codebook, recodes, numbers in by_wave.csv)._
+  Claude checked variable names and value labels against the data file itself (F050 0=No/1=Yes; F025 0="Do not belong
+  to a denomination"; F028 1-3 = at least monthly). "Don't know" on F050 is treated as missing.
+  _TODO: what you checked yourself._
 - **Method choices** (cohort + period logit, two scenarios, bootstrap range, back-cast on the last wave):
   _TODO: do you agree with them, and why._
-- **Scenario text**: _TODO: what you wrote yourself / changed._
+- **Scenario text**: first draft by Claude from `results/*.csv`. Claude removed two sentences it could not check
+  against a source (church-state separation in 2017; immigrant congregations). _TODO: what you wrote yourself / changed._
 
 ## 5. Claim checked against a named source
-_TODO after running on real data. Example: compare the "belonging" share for the latest wave with
+_TODO (must be done by you; the cloud session could not reach ssb.no). Suggested check: compare the "belonging" share for the latest wave with
 Statistics Norway (SSB), table "Church of Norway members" (share of population). Write: claim, source, what it says, verdict._

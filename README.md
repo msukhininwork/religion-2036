@@ -13,13 +13,29 @@ Question: what will religion in Norway look like in 2036: who will **believe**, 
 | `AI_log.md` | AI-use log |
 
 ## Data
-Integrated Values Surveys 1981–2022 (EVS Trend File + WVS Trend File), from GESIS / WVSA after free registration.
+EVS Trend File 1981–2017 (ZA7503 v3.0.0, doi:10.4232/1.14021), GESIS, free registration. Norway: 1982, 1990, 2008, 2018.
+(WVS Norway 1996 and 2007 could be added from the WVS Trend File; not used here.)
 The microdata are **not** in this repository (terms of use). Put the file in `data/` and run:
 
 ```bash
 pip install -r requirements.txt
-python analysis.py --data data/<file>.dta --country 578 --label Norway
+python analysis.py --data data/ZA7503_v3-0-0.dta --country 578 --label Norway
 ```
+
+## Results (EVS Trend File ZA7503 v3.0.0, Norway 1982–2018, n = 4,500)
+
+| | 1982 | 1990 | 2008 | 2018 | 2036 range (5–95%) |
+|---|---|---|---|---|---|
+| Believing | 75.5% | 65.0% | 56.1% | 47.3% | 37–44% |
+| Belonging | 95.9% | 90.2% | 79.9% | 64.0% | 37–63% |
+| Practice (monthly+) | 15.4% | 12.7% | 12.8% | 11.7% | 10–16% |
+
+Back-cast of 2018 from 1982–2008: believing 47.6–48.6% predicted vs 47.3% observed; belonging 66.9–74.8% vs 64.0% (too high);
+practice 11.9–13.2% vs 11.7%. Tables in `results/`, charts in `results/figures/`.
+
+![Trends and forecast](results/figures/fig1_trends_forecast.png)
+![Cohorts](results/figures/fig2_cohorts.png)
+![Back-cast](results/figures/fig3_backcast.png)
 
 ## Measures (IVS variable names; recodes can be changed with flags)
 - **Believing**: `F050` "Believe in God", yes = 1.
