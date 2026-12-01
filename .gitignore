@@ -1,0 +1,7 @@
+# survey microdata: do not publish (GESIS/WVSA terms of use)
+data/
+*.dta
+*.sav
+*.zsav
+*.zip
+__pycache__/
