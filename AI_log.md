@@ -32,6 +32,7 @@ Honest note: the answers were typed into an AI chat, not into an empty text file
 15. «заповни AI_log сам ти не вважаєш що моя частина тексту слабка?»
 16. «так, роби таблицю»
 17. «1) не вгадав - мало ресерчів про країну 2) питання молоді безпідступне 3) відтік із церкви між 2008 і 2018 роками відбувся в усіх віках одночасно»
+18. «допиши сам про 51% у пункт 2»
 
 ## 4. What was done with the output, and why
 | Output | What happened to it | Why |
@@ -43,7 +44,7 @@ Honest note: the answers were typed into an AI chat, not into an empty text file
 | Measures and codes | Claude checked them against the value labels in the data file (see section 5). "Don't know" on F050 is counted as missing | Wrong codes would silently produce wrong shares |
 | Method (cohort + linear period logit; "frozen" vs "trend" scenario; bootstrap 5–95%; back-cast on 2018) | Kept | Age, period and cohort cannot all be estimated; the assumption (no own age effect) is stated in README. The back-cast shows where it fails: belonging was over-predicted by 3–11 pp |
 | `SCENARIO.md` draft | Kept, after Claude removed three claims it could not support with the data or a reachable source (Church of Norway separated from the state in 2017; immigrant congregations renew practice; "people who leave are those who belonged without believing") | Only claims backed by our results or a checked source should stay |
-| "My forecast vs the results" table in README | Claude built the table from `MY_FORECAST.md` and `results/*.csv`; the three conclusions under it are mine, inserted verbatim | Comparing my intuition with the data is the point of writing the forecast first |
+| "My forecast vs the results" table in README | Claude built the table from `MY_FORECAST.md` and `results/*.csv`; the three conclusions under it are mine, inserted verbatim; at my request Claude added the 51% figure to point 2 (from `results/by_cohort_wave.csv`) | Comparing my intuition with the data is the point of writing the forecast first |
 | Numbers in README / scenario | Copied from `results/*.csv`, not typed by hand | To avoid transcription errors |
 
 ## 5. Claims checked against a named source

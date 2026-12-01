@@ -47,10 +47,10 @@ practice 11.9–13.2% vs 11.7%. Tables in `results/`, charts in `results/figures
 | Belonging | «10 %» (young people will look for identity) | 64.0% have a denomination (95.9% in 1982); 51% among those born in the 1990s | 37–63% | **Unclear** what 10% means (level or change). The reasoning is not supported: the youngest cohorts belong *least*, not most |
 | Practice | «70%» (no reason given) | 11.7% attend at least monthly (15.4% in 1982) | 10–16% | **Does not match**: as a level 70% is about six times the real share; as a change, the model expects almost no change |
 
-**What I take from this** (my own words, verbatim):
+**What I take from this** (my own words, verbatim; the figure in point 2 was added by Claude at my request):
 
 1) не вгадав - мало ресерчів про країну 
-2) питання молоді безпідступне 
+2) питання молоді безпідступне: у народжених у 1990-х belonging найнижча (51% у 2018), а не найвища 
 3) відтік із церкви між 2008 і 2018 роками відбувся в усіх віках одночасно
 
 ## Measures (IVS variable names; recodes can be changed with flags)
