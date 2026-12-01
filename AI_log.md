@@ -3,38 +3,53 @@
 ## 1. Tool, tier, date
 | Tool | Tier | Date | Used for |
 |---|---|---|---|
-| Claude (Claude Code on claude.ai) | _TODO: your plan, e.g. Pro_ | 2026-12-01 | Repo setup, writing `analysis.py`, README, draft of this log |
+| Claude (Claude Code, cloud session on claude.ai) | Paid Claude plan (exact tier: see account settings) | 2026-12-01 | Saving my forecast to a file, repo setup, `analysis.py`, running it on the EVS data, README, first draft of `SCENARIO.md`, this log |
 
-## 2. Note on `MY_FORECAST.md`
-I wrote the forecast myself, before seeing the data. I typed my answers into the Claude chat; the AI only asked
-neutral questions (country; will believing / belonging / practice be higher, lower or the same in 2036, and why)
-and saved my text into `MY_FORECAST.md` word for word, without changes or suggestions. It was the first commit.
+No other AI tool was used.
 
-## 3. Prompts (verbatim)
-1. «ні, треба це завдання» + the full text of the assignment email from T. Brik
-2. «що тобі треа для цьгго?»
-3. «Спершу твій `MY_FORECAST.md` виведи» (Claude refused to write it: it must be my own)
-4. «давай я сюди тобі напишу - виведи питання»
-5. My forecast answers (now in `MY_FORECAST.md`)
-6. «сам створи все на гіт - у тебе є конектор»
-7. «створи сам чи це клод код може?»
-8. «стоври репозиторій»
-9. «є»
-10. «є, дав доступ»
-11. «все сам» (plus the quoted list of next steps)
+## 2. How `MY_FORECAST.md` was made
+I wrote the forecast before opening the data. I asked Claude to write it for me; it refused, because the task says
+the forecast must be my own. It then asked me five neutral questions (country; will believing / belonging / practice
+be higher, lower or about the same in 2036, and why; optional numbers). I typed my answers in the chat, and Claude
+saved them word for word, typos included, as `MY_FORECAST.md`. That was the first commit, and the file has not been edited since.
+Honest note: the answers were typed into an AI chat, not into an empty text file, but the text is mine and unedited.
 
-_TODO: add every further prompt verbatim._
+## 3. Prompts (verbatim, in order)
+1. *(uploaded `HANDOFF.md`, a context file from an earlier chat)* «Перевірка передачі контексту для соціології.»
+2. «ні, треба це завдання» + the full text of the assignment email from T. Brik
+3. «що тобі треа для цьгго?»
+4. «Спершу твій `MY_FORECAST.md` виведи»
+5. «давай я сюди тобі напишу - виведи питання»
+6. «1) Норвегія 2) думаю меншою на 25% так як демокартчні існтсуції в данії розвиваються тому є вірогідність що консервативні погялди нівелюються 3) 10 % - молоді люди які будуть шукати ідентчініть 4) 70% 5) хз»
+7. «сам створи все на гіт - у тебе є конектор»
+8. «створи сам чи це клод код може?»
+9. «стоври репозиторій»
+10. «є»
+11. «є, дав доступ»
+12. «все сам» (with Claude's previous list of next steps quoted)
+13. *(uploaded `ZA7503_EVS_WVS_Merge_Syntax_stata.zip`, no text)*
+14. *(uploaded `ZA7503_v3-0-0.dta.zip`, the EVS Trend File, no text)*
+15. «заповни AI_log сам ти не вважаєш що моя частина тексту слабка?»
 
-## 4. What I did with the output, and why
-- **Code (`analysis.py`)**: written by Claude, tested on synthetic data first, then run on the real IVS file.
-  Claude checked variable names and value labels against the data file itself (F050 0=No/1=Yes; F025 0="Do not belong
-  to a denomination"; F028 1-3 = at least monthly). "Don't know" on F050 is treated as missing.
-  _TODO: what you checked yourself._
-- **Method choices** (cohort + period logit, two scenarios, bootstrap range, back-cast on the last wave):
-  _TODO: do you agree with them, and why._
-- **Scenario text**: first draft by Claude from `results/*.csv`. Claude removed two sentences it could not check
-  against a source (church-state separation in 2017; immigrant congregations). _TODO: what you wrote yourself / changed._
+## 4. What was done with the output, and why
+| Output | What happened to it | Why |
+|---|---|---|
+| Refusal to write `MY_FORECAST.md` | Accepted; I answered neutral questions instead | The task requires my own forecast before any AI |
+| GitHub repo | Claude could not create a public repo (no permission); I created it, Claude pushed | Repo must be mine and public |
+| Choice of data | First download was the wrong file (only merge syntax). Claude pointed this out; I downloaded the EVS Trend File ZA7503 v3.0.0 | The joint 2017–2022 file has one wave per country; the trend file has Norway in 1982, 1990, 2008, 2018 |
+| `analysis.py` | Written by Claude, first tested on synthetic data (not committed), then run on the real file. Used as is | It covers all required parts: cohort × wave tables, 2036 forecast with a range, back-cast |
+| Measures and codes | Claude checked them against the value labels in the data file (see section 5). "Don't know" on F050 is counted as missing | Wrong codes would silently produce wrong shares |
+| Method (cohort + linear period logit; "frozen" vs "trend" scenario; bootstrap 5–95%; back-cast on 2018) | Kept | Age, period and cohort cannot all be estimated; the assumption (no own age effect) is stated in README. The back-cast shows where it fails: belonging was over-predicted by 3–11 pp |
+| `SCENARIO.md` draft | Kept, after Claude removed three claims it could not support with the data or a reachable source (Church of Norway separated from the state in 2017; immigrant congregations renew practice; "people who leave are those who belonged without believing") | Only claims backed by our results or a checked source should stay |
+| Numbers in README / scenario | Copied from `results/*.csv`, not typed by hand | To avoid transcription errors |
 
-## 5. Claim checked against a named source
-_TODO (must be done by you; the cloud session could not reach ssb.no). Suggested check: compare the "belonging" share for the latest wave with
-Statistics Norway (SSB), table "Church of Norway members" (share of population). Write: claim, source, what it says, verdict._
+## 5. Claims checked against a named source
+1. **Claim (Claude, in chat):** "for 3+ waves of one country you need the trend files, not the joint 2017–2022 file; Norway has enough waves."
+   **Source:** GESIS / WVSA, *EVS/WVS Merge Syntax for the Integrated Values Surveys 1981–2022*, file `ZA7503_EVS_WVS_Merge Syntax_stata.do` (2024-09-23), value labels of S025/survey ID.
+   **What it says:** Norway surveys 1982, 1990, 2008, 2018 (EVS) and 1996, 2007 (WVS). **Verdict: correct.**
+2. **Claim (Claude's code defaults):** F050 1 = believes in God; F025 0 = no denomination; F028 codes 1–3 = at least once a month.
+   **Source:** EVS Trend File 1981–2017, ZA7503 v3.0.0, GESIS, doi:10.4232/1.14021 (value labels stored in the .dta file).
+   **What it says:** F050 0 "No", 1 "Yes"; F025 0 "Do not belong to a denomination"; F028 1 "More than once a week", 2 "Once a week", 3 "Once a month", 4–8 less often or never. **Verdict: correct.**
+3. **Claim (Claude, in scenario draft):** the Church of Norway was formally separated from the state in 2017.
+   **Source tried:** Statistics Norway (ssb.no) and Store norske leksikon (snl.no): not reachable from the cloud session.
+   **Verdict: not verified, so removed from the scenario.**
